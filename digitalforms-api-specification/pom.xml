@@ -12,7 +12,7 @@
         <java.version>21</java.version>
         <spring-boot-version>4.2.0</spring-boot-version>
         <!-- Stay on Swagger Core 2.x until the API test validator supports 3.x. -->
-        <springdoc-openapi-version>3.2.0</springdoc-openapi-version>
+        <springdoc-openapi-version>3.2.1</springdoc-openapi-version>
         <swagger-ui-version>5.35.1</swagger-ui-version>
         <jackson-databind-nullable>0.2.13</jackson-databind-nullable>
     </properties>

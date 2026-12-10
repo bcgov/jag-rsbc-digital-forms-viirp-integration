@@ -9,6 +9,10 @@ updates:
       interval: "weekly"
       day: "tuesday"
       time: "18:00"
+    ignore:
+      # 3.2.1 requires Swagger Core 3.x, which the API test validator does not support.
+      - dependency-name: "org.springdoc:springdoc-openapi-starter-webmvc-ui"
+        versions: ["3.2.1"]
 
   # Dockerfile base images (pinned versions); stay on Java 21 and Maven 3
   - package-ecosystem: "docker"

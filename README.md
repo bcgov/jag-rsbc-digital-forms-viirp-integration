@@ -76,6 +76,8 @@ See digitalforms-api README.md, *API Services*.
 
 ### Remote dependency 
 
+For prohibition creation, send `noticeServedDt`, `noticeTypeCd`, and `originalCauseCd`, not `effectiveDt`. VIPS WS calculates the effective date on save; it remains available when reading a prohibition. Deploy VIPS WS with support for server-side calculation before deploying this API change.
+
 This API contains a shared dependency, jag-vips-client, used by other projects including DPS and Digital Forms, Reviews.
 Endpoint and user / password data must be set as environmental variables if running locally or set as Openshift secrets when in deployed in DEV/TEST/PROD environments. 
   

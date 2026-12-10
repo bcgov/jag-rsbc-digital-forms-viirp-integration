@@ -83,7 +83,6 @@ public class ProhibitionsApiControllerTests {
 		createProhibition = new CreateProhibition();
 		ProhibitionCreate vipsProhibitionCreate = new ProhibitionCreate();
 		vipsProhibitionCreate.setDreEvaluationCds(null);
-		vipsProhibitionCreate.setEffectiveDt(LocalDate.parse("2018-10-11"));
 		vipsProhibitionCreate.setIncidentDtm(OffsetDateTime.parse("2018-11-05T00:00:00.000-07:00"));
 		vipsProhibitionCreate.setNoticeServedDt(LocalDate.parse("2018-10-07"));
 		vipsProhibitionCreate.setNoticeTypeCd(ProhibitionCreate.NoticeTypeCdEnum.UL);

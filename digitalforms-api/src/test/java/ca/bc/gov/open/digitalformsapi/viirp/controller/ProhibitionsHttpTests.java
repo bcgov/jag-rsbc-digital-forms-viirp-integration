@@ -22,7 +22,6 @@ class ProhibitionsHttpTests extends HttpApiTestSupport {
               "prohibition": {
                 "prohibitionNoticeNo": "21900601",
                 "driverLicenceSeized": false,
-                "effectiveDt": "2022-10-11",
                 "noticeServedDt": "2022-10-11",
                 "noticeTypeCd": "IRP",
                 "originalCauseCd": "IRPINDEF", "policeDetachmentId": 304
@@ -71,7 +70,8 @@ class ProhibitionsHttpTests extends HttpApiTestSupport {
         assertFalse(submitted.path("vipsProhibitionCreate").has("policeDetachmentId"));
         assertFalse(submitted.path("vipsRegistrationCreate").has("licence"));
         assertFalse(submitted.path("vipsRegistrationCreate").has("addresses"));
-        assertEquals("2022-10-11T00:00:00.000-07:00", submitted.at("/vipsProhibitionCreate/effectiveDt").asString(),
+        assertFalse(submitted.path("vipsProhibitionCreate").has("effectiveDt"));
+        assertEquals("2022-10-11T00:00:00.000-07:00", submitted.at("/vipsProhibitionCreate/noticeServedDt").asString(),
                 "VIPS WS binds dates as timestamps, so a date is sent as B.C. midnight");
         assertTrue(submitted.at("/vipsProhibitionCreate/dreEvaluationCds").isNull(),
                 "Omitted optional arrays must be forwarded as null, not []");
@@ -81,12 +81,12 @@ class ProhibitionsHttpTests extends HttpApiTestSupport {
                 """);
         vips.enqueue(200, """
                 {"respCd":0,"result":{"prohibitionNoticeNo":"%s",
-                 "effectiveDt":"%s","cancelled":false,"extraVipsField":"ignored",
+                 "effectiveDt":"2022-10-11T00:00:00.000-07:00","cancelled":false,"extraVipsField":"ignored",
                  "policeDetatchmentId":304,"driverLicenceSeizedYN":"Y","noticeTypeCd":"IRP","noticeSubjectCd":"PERS",
                  "registration":{"surnameNm":"HTTP TEST","vipsLicenceObj":{"driverLicenceNo":"00001234"},
                   "vipsAddressArray":[{"cityNm":"VICTORIA"}]},
                  "documents":[{"documentId":7,"disclosureDocumentYN":"N"}]}}
-                """.formatted(NOTICE, submitted.at("/vipsProhibitionCreate/effectiveDt").asString()));
+                """.formatted(NOTICE));
         JsonNode result = responseJson(request("GET", resourcePath, null, AUTH), 200);
         assertEquals(NOTICE, result.path("prohibitionNoticeNo").asString());
         assertEquals("2022-10-11", result.path("effectiveDt").asString());

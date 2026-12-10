@@ -1369,10 +1369,9 @@ components:
           $ref: '#/components/schemas/RegistrationCreate'
     ProhibitionCreate:
       type: object
-      description: The API supplies the PERS notice subject to VIPS.
+      description: The API supplies the PERS notice subject to VIPS. VIPS calculates the effective date.
       required:
         - driverLicenceSeized
-        - effectiveDt
         - noticeServedDt
         - noticeTypeCd
         - originalCauseCd
@@ -1392,11 +1391,6 @@ components:
           type: boolean
           example: true
           description: JSON true or false.
-        effectiveDt:
-          type: string
-          format: date
-          example: "2026-11-05"
-          description: Calendar date in YYYY-MM-DD format.
         expiryDt:
           type: string
           format: date

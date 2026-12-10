@@ -245,7 +245,7 @@ class ApiSurfaceHttpTests extends HttpApiTestSupport {
                         field + " must rely on its format rather than a legacy timestamp pattern");
             }
         }
-        assertEquals(21, temporalFields, "Every VIPS date and timestamp field must declare its format");
+        assertEquals(20, temporalFields, "Every VIPS date and timestamp field must declare its format");
     }
 
     @Test
@@ -271,7 +271,7 @@ class ApiSurfaceHttpTests extends HttpApiTestSupport {
                 "CreateImpoundment", List.of("priorImpoundmentIds", "documentIds"),
                 "CreateProhibition", List.of("documentIds"),
                 "ImpoundmentCreate", List.of("noticeTypeCd", "noticeSubjectCd"),
-                "ProhibitionCreate", List.of("noticeSubjectCd"));
+                "ProhibitionCreate", List.of("noticeSubjectCd", "effectiveDt"));
         for (JsonNode contract : List.of(CONTRACT_JSON, api)) {
             for (var entry : removed.entrySet()) {
                 var schema = contract.path("components").path("schemas").path(entry.getKey());

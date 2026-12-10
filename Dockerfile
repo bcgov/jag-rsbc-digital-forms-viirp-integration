@@ -2,7 +2,7 @@
 #### Stage where the git submodules are updated                                            ###
 ##############################################################################################
 
-FROM alpine/git:2.54.0 as libraries
+FROM alpine/git:v2.56.1 as libraries
 
 WORKDIR /libs
 

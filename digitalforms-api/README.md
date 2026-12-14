@@ -92,7 +92,7 @@ runtime document when you want an operational Postman collection.
 
   | Field | Source |
   |---|---|
-  | `build.version` | Application version from [pom.xml](pom.xml), currently `1.0.2` (not the Spring Boot parent version). |
+  | `build.version` | Application version from [pom.xml](pom.xml), currently `1.0.3` (not the Spring Boot parent version). |
   | `build.artifact`, `build.group`, `build.name`, `build.time` | Maven-generated application build metadata. |
   | `java.version` | Java version of the running process. |
   | `java.runtime.version`, `java.runtime.name` | Hosted JRE build/version and runtime name. |
@@ -214,6 +214,14 @@ names, or `body` for an unreadable or invalid whole request. Validation feedback
 include rejected values or controller signatures. Local failures return `Internal Server Error`.
 Upstream failures use the safe details `Invalid response from VIPS.`, `VIPS is temporarily unavailable.`,
 or `VIPS did not respond in time.`; upstream bodies, URLs and diagnostics stay in server logs.
+
+For prohibition and impoundment creation, each registration must identify either an
+individual or an organization, not both. Do not combine `organizationNm` with
+`firstGivenNm`, `secondGivenNm`, `thirdGivenNm`, or `surnameNm`. Omit the unused
+name fields or send null or empty strings; whitespace-only strings still count as
+present in VIPS. Mixed names return 400 before any VIPS call, with the error field
+`registration` or `registrations[index]`. The existing requirement for at least one
+nonblank `firstGivenNm`, `secondGivenNm`, `surnameNm`, or `organizationNm` still applies.
 
 **Caller migration:** the legacy `{"status_message":"..."}` error envelope is removed.
 Read `detail` for the summary and `errors[].field` / `errors[].message` for validation

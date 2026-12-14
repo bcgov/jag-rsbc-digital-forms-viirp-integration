@@ -693,7 +693,7 @@ components:
   schemas:
     RegistrationCreate:
       type: object
-      description: Provide at least one nonblank value in firstGivenNm, secondGivenNm, surnameNm, or organizationNm. The API returns 400 if none is supplied.
+      description: Provide at least one nonblank value in firstGivenNm, secondGivenNm, surnameNm, or organizationNm. Personal names (firstGivenNm, secondGivenNm, thirdGivenNm, surnameNm) and organizationNm are mutually exclusive. Omit the unused name group or send null or empty strings, not whitespace. The API returns 400 if these rules are violated.
       required:
         - addresses
         - registrationRoleCd
@@ -716,7 +716,8 @@ components:
         organizationNm:
           type: string
           maxLength: 200
-          example: "ACME LEASING LTD"
+          description: For an organization (for example ACME LEASING LTD), omit all personal names. Leave empty or omit for an individual.
+          example: ""
         registrationRoleCd:
           type: string
           pattern: '.*\S.*'

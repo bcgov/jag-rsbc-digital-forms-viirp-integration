@@ -270,6 +270,58 @@ class CreateRequestValidationHttpTests extends HttpApiTestSupport {
         return ROUTES.stream().flatMap(route -> REGISTRATION_NAMES.stream().map(name -> Arguments.of(route, name)));
     }
 
+    @ParameterizedTest(name = "{0} {1}: organization with {2}")
+    @MethodSource("mixedRegistrationNames")
+    void personalAndOrganizationNamesAreRejectedBeforeCallingVips(String route, String pointer, String name)
+            throws Exception {
+        ObjectNode body = validBody(route);
+        ObjectNode registration = assertInstanceOf(ObjectNode.class, body.at(pointer));
+        registration.remove(REGISTRATION_NAMES);
+        registration.put(name, "HTTP TEST").put("organizationNm", "HTTP ORGANIZATION");
+        JsonNode error = assertRejected(route, body, fieldPath(pointer));
+        assertEquals(JSON.createArrayNode().add(JSON.createObjectNode()
+                .put("field", fieldPath(pointer))
+                .put("message", "Provide either personal names or organizationNm, not both.")),
+                error.path("errors"));
+    }
+
+    static Stream<Arguments> mixedRegistrationNames() {
+        return ROUTES.stream().flatMap(route -> registrationPointers(route).stream()
+                .flatMap(pointer -> Stream.of("firstGivenNm", "secondGivenNm", "thirdGivenNm", "surnameNm")
+                        .map(name -> Arguments.of(route, pointer, name))));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/prohibitions", "/impoundments"})
+    void whitespaceInTheOppositeNameGroupIsRejectedLikeOracle(String route) throws Exception {
+        String pointer = registrationPointers(route).getLast();
+        for (boolean organization : List.of(false, true)) {
+            ObjectNode body = validBody(route);
+            ObjectNode registration = assertInstanceOf(ObjectNode.class, body.at(pointer));
+            registration.put("organizationNm", organization ? "HTTP ORGANIZATION" : " ")
+                    .put("surnameNm", organization ? " " : "HTTP TEST");
+            JsonNode error = assertRejected(route, body, fieldPath(pointer));
+            assertEquals("Provide either personal names or organizationNm, not both.",
+                    error.at("/errors/0/message").asString());
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/prohibitions", "/impoundments"})
+    void emptyOppositeNameGroupRemainsAllowed(String route) throws Exception {
+        String pointer = registrationPointers(route).getLast();
+        for (boolean organization : List.of(false, true)) {
+            ObjectNode body = validBody(route);
+            ObjectNode registration = assertInstanceOf(ObjectNode.class, body.at(pointer));
+            registration.put("organizationNm", organization ? "HTTP ORGANIZATION" : "")
+                    .put("surnameNm", organization ? "" : "HTTP TEST")
+                    .putNull("firstGivenNm").putNull("secondGivenNm").putNull("thirdGivenNm");
+            JsonNode submitted = assertAccepted(route, body).at(vipsPointer(pointer));
+            String name = organization ? "organizationNm" : "surnameNm";
+            assertEquals(registration.path(name), submitted.path(name));
+        }
+    }
+
     @ParameterizedTest(name = "{0} {1}: {2} licence object is allowed")
     @MethodSource("optionalLicenceObjects")
     void licenceObjectsRemainOptional(String route, String pointer, Mutation mutation) throws Exception {

@@ -67,6 +67,14 @@ See digitalforms-api README.md, *Security*
 
 See digitalforms-api README.md, *API Services*. 
 
+### Notice numbers
+
+Creating a prohibition or impoundment requires a notice number containing exactly eight
+digits (`0`-`9`), including its prefix. Send it as a JSON string to preserve leading zeroes.
+Invalid notice numbers return HTTP 400 with a field-specific validation error before any
+VIPS lookup or create request. This matches the VIPS UI's length and numeric-format rules;
+existing notice lookup endpoints are unchanged.
+
 ## Splunk
 
 | Environment variable | Value     |

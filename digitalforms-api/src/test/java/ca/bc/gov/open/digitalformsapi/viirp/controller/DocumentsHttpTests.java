@@ -34,6 +34,21 @@ class DocumentsHttpTests extends HttpApiTestSupport {
     private ConfigProperties properties;
 
     @ParameterizedTest
+    @ValueSource(strings = {"prohibition", "impoundment"})
+    void uploadRejectsInvalidNoticeNumberBeforeCallingUpstream(String kind) throws Exception {
+        var files = List.of(pdfPart(UnitTestUtilities.samplePdf()));
+        for (String notice : List.of("123456789", "1234567", "1234ABCD", "1234567%20")) {
+            var problem = responseJson(upload(kind, notice, files, Map.of("documentTypeCd", "MV2723"), AUTH), 400);
+            assertEquals("Request validation failed.", problem.path("detail").asString());
+            assertEquals(json.createArrayNode().add(json.createObjectNode()
+                    .put("field", "noticeNo")
+                    .put("message", "Notice number must contain exactly 8 digits (0-9).")),
+                    problem.path("errors"));
+            assertTrue(vips.requests.isEmpty(), "Invalid notice numbers must not reach VIPS or ORDS");
+        }
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = {"1", "123", "9223372036854775807"})
     void storesDocumentWith201AndReadsTheLocation(String documentId) throws Exception {
         byte[] pdf = UnitTestUtilities.samplePdf();
@@ -471,6 +486,11 @@ class DocumentsHttpTests extends HttpApiTestSupport {
 
     private HttpResponse<String> upload(String kind, List<UploadPart> files, Map<String, String> fields, String auth)
             throws Exception {
+        return upload(kind, "81000029", files, fields, auth);
+    }
+
+    private HttpResponse<String> upload(String kind, String noticeNo, List<UploadPart> files,
+            Map<String, String> fields, String auth) throws Exception {
         String boundary = "test-" + correlationId;
         List<UploadPart> parts = new ArrayList<>();
         fields.forEach((name, value) -> parts.add(
@@ -486,7 +506,7 @@ class DocumentsHttpTests extends HttpApiTestSupport {
             body.write("\r\n".getBytes(StandardCharsets.UTF_8));
         }
         body.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
-        return requestBytes("POST", documentListPath(kind), body.toByteArray(), auth,
+        return requestBytes("POST", "/" + kind + "s/" + noticeNo + "/documents", body.toByteArray(), auth,
                 "multipart/form-data; boundary=" + boundary);
     }
 

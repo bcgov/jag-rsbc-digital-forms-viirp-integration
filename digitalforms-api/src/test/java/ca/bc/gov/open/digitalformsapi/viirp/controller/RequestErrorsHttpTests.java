@@ -12,6 +12,21 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class RequestErrorsHttpTests extends HttpApiTestSupport {
 
+    @ParameterizedTest
+    @ValueSource(strings = {"/prohibitions/%s", "/impoundments/%s",
+            "/prohibitions/%s/documents", "/impoundments/%s/documents"})
+    void everyNoticeGetRejectsInvalidNoticeNumbersBeforeCallingVips(String route) throws Exception {
+        for (String notice : new String[] {"123456789", "1234567", "1234ABCD", "1234567%20"}) {
+            var problem = responseJson(request("GET", route.formatted(notice), null, AUTH), 400);
+            assertEquals("Request validation failed.", problem.path("detail").asString());
+            assertEquals(json.createArrayNode().add(json.createObjectNode()
+                    .put("field", "noticeNo")
+                    .put("message", "Notice number must contain exactly 8 digits (0-9).")),
+                    problem.path("errors"));
+            assertTrue(vips.requests.isEmpty(), "Invalid notice numbers must not reach VIPS");
+        }
+    }
+
     @Test
     void preferringProblemDetailsDoesNotMislabelSuccessfulJson() throws Exception {
         vips.enqueue(200, "{\"respCd\":0,\"configuration\":{\"impoundLotOperatorDetails\":[]}}");

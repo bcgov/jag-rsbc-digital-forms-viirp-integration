@@ -83,6 +83,35 @@ class CreateRequestValidationHttpTests extends HttpApiTestSupport {
     }
 
     @ParameterizedTest
+    @ValueSource(strings = {"/prohibitions", "/impoundments"})
+    void noticeNumberMustBeExactlyEightDigitsBeforeCallingVips(String route) throws Exception {
+        String pointer = route.equals("/prohibitions")
+                ? "/prohibition/prohibitionNoticeNo" : "/impoundment/impoundmentNoticeNo";
+        for (String value : List.of("123456789", "123456789012", "1234567", "1234ABCD",
+                " 1234567", "1234567 ", "+1234567", "1234.567", "12345678\n", "\uFF11".repeat(8))) {
+            ObjectNode body = validBody(route);
+            set(body, pointer, text(value));
+            JsonNode error = assertRejected(route, body, fieldPath(pointer));
+            assertEquals(JSON.createArrayNode().add(JSON.createObjectNode()
+                    .put("field", fieldPath(pointer))
+                    .put("message", "Notice number must contain exactly 8 digits (0-9).")),
+                    error.path("errors"));
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/prohibitions", "/impoundments"})
+    void eightDigitNoticeNumbersPreserveLeadingZeroes(String route) throws Exception {
+        String pointer = route.equals("/prohibitions")
+                ? "/prohibition/prohibitionNoticeNo" : "/impoundment/impoundmentNoticeNo";
+        for (String value : List.of("00123456", "81000044")) {
+            ObjectNode body = validBody(route);
+            set(body, pointer, text(value));
+            assertEquals(value, assertAccepted(route, body).at(vipsPointer(pointer)).asString());
+        }
+    }
+
+    @ParameterizedTest
     @MethodSource("boundedCollections")
     void collectionAtOracleLimitReachesVipsUnchanged(String route, String pointer, int limit) throws Exception {
         ObjectNode body = validBody(route);

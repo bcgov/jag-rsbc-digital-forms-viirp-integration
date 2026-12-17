@@ -67,6 +67,17 @@ See digitalforms-api README.md, *Security*
 
 See digitalforms-api README.md, *API Services*. 
 
+### Notice numbers
+
+Every endpoint accepting a notice number requires exactly eight digits (`0`-`9`),
+including its prefix. This includes creating and retrieving notices, listing their
+documents, and uploading documents. Send notice numbers in JSON as strings to preserve leading zeroes.
+Invalid notice numbers return HTTP 400 with a single field-specific format/length error,
+`Notice number must contain exactly 8 digits (0-9).`, before any
+VIPS lookup, create, or document-storage request. This matches the VIPS UI's length and
+numeric-format rules. Legacy notices with invalid numbers must be corrected before
+they can be accessed through these endpoints.
+
 ## Splunk
 
 | Environment variable | Value     |

@@ -66,10 +66,15 @@ paths:
       parameters:
       - name: noticeNo
         in: path
-        description: notice number
+        description: Notice number containing exactly eight digits, including its prefix and any leading zeroes.
         required: true
         schema:
           type: string
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         example: "00900123"
       - $ref: '#/components/parameters/CorrelationId'
       responses:
@@ -158,10 +163,15 @@ paths:
       parameters:
       - name: noticeNo
         in: path
-        description: notice number
+        description: Notice number containing exactly eight digits, including its prefix and any leading zeroes.
         required: true
         schema:
           type: string
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         example: "21900123"
       - $ref: '#/components/parameters/CorrelationId'
       responses:
@@ -247,10 +257,14 @@ paths:
       parameters:
       - name: noticeNo
         in: path
+        description: Notice number containing exactly eight digits, including its prefix and any leading zeroes.
         schema:
           type: string
-          minLength: 1
-          pattern: '.*\S.*'
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         required: true  
         example: "21900123"
       - $ref: '#/components/parameters/CorrelationId'
@@ -303,12 +317,15 @@ paths:
       parameters:
       - name: noticeNo
         in: path
-        description: Prohibition notice number
+        description: Prohibition notice number containing exactly eight digits, including its prefix and any leading zeroes.
         required: true
         schema:
           type: string
-          minLength: 1
-          pattern: '.*\S.*'
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         example: "81000032"
       - $ref: '#/components/parameters/CorrelationId'
       requestBody:
@@ -371,12 +388,15 @@ paths:
       parameters:
       - name: noticeNo
         in: path
-        description: Impoundment notice number
+        description: Impoundment notice number containing exactly eight digits, including its prefix and any leading zeroes.
         required: true
         schema:
           type: string
-          minLength: 1
-          pattern: '.*\S.*'
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         example: "21900123"
       - $ref: '#/components/parameters/CorrelationId'
       responses:
@@ -428,12 +448,15 @@ paths:
       parameters:
       - name: noticeNo
         in: path
-        description: Impoundment notice number
+        description: Impoundment notice number containing exactly eight digits, including its prefix and any leading zeroes.
         required: true
         schema:
           type: string
-          minLength: 1
-          pattern: '.*\S.*'
+          minLength: 8
+          maxLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
         example: "22013033"
       - $ref: '#/components/parameters/CorrelationId'
       requestBody:
@@ -947,12 +970,14 @@ components:
           description: Calendar date in YYYY-MM-DD format.
         impoundmentNoticeNo:
           type: string
-          pattern: '.*\S.*'
-          minLength: 1
-          maxLength: 12
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          minLength: 8
+          maxLength: 8
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
           example: "00900123"
           description: >-
-            Full impoundment notice number, including its prefix and any leading zeroes.
+            Exactly eight numeric digits, including the impoundment notice prefix and any leading zeroes.
             Retrieve current prefixes from GET /codetables at
             configuration.noticePrefixNos[].codes[].objectCd in the group whose
             noticeTypeCd is IMP. Prefixes may change over time.
@@ -1441,12 +1466,14 @@ components:
           example: "1234"
         prohibitionNoticeNo:
           type: string
-          minLength: 1
-          pattern: '.*\S.*'
-          maxLength: 12
+          minLength: 8
+          pattern: '^[0-9]{8}$'
+          x-pattern-message: 'Notice number must contain exactly 8 digits (0-9).'
+          maxLength: 8
+          x-size-message: 'Notice number must contain exactly 8 digits (0-9).'
           example: "21900123"
           description: >-
-            Full prohibition notice number, including its prefix and any leading zeroes.
+            Exactly eight numeric digits, including the prohibition notice prefix and any leading zeroes.
             Retrieve current prefixes from GET /codetables at
             configuration.noticePrefixNos[].codes[].objectCd in the group matching
             this prohibition's noticeTypeCd. Prefixes may change over time.

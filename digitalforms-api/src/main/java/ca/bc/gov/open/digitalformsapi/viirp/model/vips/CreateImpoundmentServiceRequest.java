@@ -14,12 +14,12 @@ import ca.bc.gov.open.digitalformsapi.viirp.utils.DigitalFormsConstants;
 public record CreateImpoundmentServiceRequest(
         @JsonProperty("vipsImpoundCreate") ImpoundmentDetails impoundment,
         @JsonProperty("vipsRegistrationCreateArray") List<VipsRegistrationCreate> registrations,
-        @JsonProperty("vipsVehicleCreate") VehicleCreate vehicle) {
+        @JsonProperty("vipsVehicleCreate") VipsVehicleCreate vehicle) {
 
     public CreateImpoundmentServiceRequest(CreateImpoundment request) {
         this(new ImpoundmentDetails(request.getImpoundment()),
                 request.getRegistrations().stream().map(VipsRegistrationCreate::new).toList(),
-                request.getVehicle());
+                new VipsVehicleCreate(request.getVehicle()));
     }
 
     @JsonProperty("vipsDocumentIdArray")
@@ -51,6 +51,14 @@ public record CreateImpoundmentServiceRequest(
     }
 
     public record VipsRegistrationCreate(@JsonUnwrapped RegistrationCreate details) {
+
+        @JsonProperty("dataSourceCd")
+        public String dataSourceCd() {
+            return DigitalFormsConstants.DIGITAL_FORMS_DATA_SOURCE_CD;
+        }
+    }
+
+    public record VipsVehicleCreate(@JsonUnwrapped VehicleCreate details) {
 
         @JsonProperty("dataSourceCd")
         public String dataSourceCd() {

@@ -55,6 +55,7 @@ class ImpoundmentsHttpTests extends HttpApiTestSupport {
         assertFalse(submitted.at("/vipsRegistrationCreateArray/0").has("vipsLicenceCreateObj"),
                 "VIPS WS only binds vipsLicenceObj; any other licence property name is silently dropped");
         assertEquals("00005678", submitted.at("/vipsVehicleCreate/registrationNo").asString());
+        assertEquals("DGTLFRM", submitted.at("/vipsVehicleCreate/dataSourceCd").asString());
         assertEquals(304L, submitted.at("/vipsImpoundCreate/policeDetatchmentId").asLong());
         assertEquals(json.createArrayNode(), submitted.path("vipsImpoundmentArray"));
         assertEquals("IMP", submitted.at("/vipsImpoundCreate/noticeTypeCd").asString());

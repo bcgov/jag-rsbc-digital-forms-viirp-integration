@@ -39,8 +39,8 @@ server:
 spring:
   servlet:
     multipart:
-      max-file-size: 10MB
-      max-request-size: 11MB
+      max-file-size: 3MB
+      max-request-size: 4MB
   # Callers authenticate with a DIAM (Keycloak) client-credentials access token: Authorization: Bearer <token>.
   # Tokens are validated locally (signature, issuer, expiry, typ and the azp allow-list below); DIAM is only
   # contacted to download its public signing keys, which are fetched on first use and cached.

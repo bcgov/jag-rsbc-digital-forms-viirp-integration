@@ -92,7 +92,7 @@ runtime document when you want an operational Postman collection.
 
   | Field | Source |
   |---|---|
-  | `build.version` | Application version from [pom.xml](pom.xml), currently `1.0.4` (not the Spring Boot parent version). |
+  | `build.version` | Application version from [pom.xml](pom.xml), currently `1.0.5` (not the Spring Boot parent version). |
   | `build.artifact`, `build.group`, `build.name`, `build.time` | Maven-generated application build metadata. |
   | `java.version` | Java version of the running process. |
   | `java.runtime.version`, `java.runtime.name` | Hosted JRE build/version and runtime name. |

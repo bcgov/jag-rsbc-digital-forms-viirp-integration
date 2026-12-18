@@ -181,7 +181,7 @@ today it drops them. Share the YAML itself with API consumers.
 | 405 | Unsupported method, with an `Allow` header. |
 | 406 / 415 | Unsupported response/request media type. |
 | 409 | Confirmed duplicate prohibition or impoundment notice number. |
-| 413 | Document exceeds 10 MiB or the multipart request exceeds 11 MiB. |
+| 413 | Document exceeds 3 MiB or the multipart request exceeds 4 MiB. |
 | 500 | VI/IRP processing/configuration failure, including unchanged handling when DIAM's signing keys are unreachable. |
 | 502 | Invalid, malformed, empty or failed VIPS WS/ORDS response, including unexpected upstream HTTP errors. |
 | 503 | VIPS WS/ORDS is unreachable or returns HTTP 429/503; includes `Retry-After`. |
@@ -464,7 +464,7 @@ Send the OAuth2 bearer token and the optional `X-Correlation-ID` header as for o
 
 | Part | Required | Value |
 |---|---|---|
-| `file` | Yes | A non-empty, readable PDF with 1 to 99,999 pages; at most 10 MiB (10,485,760 bytes). |
+| `file` | Yes | A non-empty, readable PDF with 1 to 99,999 pages; at most 3 MiB (3,145,728 bytes). |
 | `documentTypeCd` | Yes | Document classification, e.g. `MV2723`; nonblank, at most 10 characters. |
 
 After both upload and association succeed, the response is **HTTP 201** with a `Location` header pointing to the PDF download
@@ -496,12 +496,12 @@ keeps the text parts in the multipart body, and `MultipartOpenApiConfig` restore
 required flags from the generated `@RequestParam` annotations (a springdoc 3.2 gap).
 It does not serve a separate spec or duplicate field definitions from the YAML.
 
-The parser limits in `application.yml` are `spring.servlet.multipart.max-file-size=10MB`
-and `spring.servlet.multipart.max-request-size=11MB` (Spring's MB units are binary MiB).
-The delegate also enforces the 10 MiB file cap. Tomcat's bounded
+The parser limits in `application.yml` are `spring.servlet.multipart.max-file-size=3MB`
+and `spring.servlet.multipart.max-request-size=4MB` (Spring's MB units are binary MiB).
+The delegate also enforces the 3 MiB file cap. Tomcat's bounded
 `server.tomcat.max-swallow-size=12MB` allows ordinary oversized requests to receive
 the JSON 413 response; much larger rejected uploads may have their connection closed.
-Deployment overrides must not lower these limits unintentionally.
+Deployment overrides must align with these limits.
 
 The API looks up the notice before uploading. It obtains the notice type from VIPS
 and derives the subject from the route (`PERS` for prohibitions; `VEHI` for impoundments).
@@ -624,7 +624,7 @@ They cover:
   code tables and ORDS ping.
 - Single-PDF multipart upload, optional metadata and exact binary forwarding to ORDS;
   rejection of multiple files, invalid PDFs, malformed multipart data and legacy JSON.
-  The 10 MiB acceptance boundary and one-byte-over rejection are exercised over HTTP.
+  The 3 MiB acceptance boundary and one-byte-over rejection are exercised over HTTP.
 - Missing/malformed bodies, required fields, parameter constraints, media types,
   duplicates/concurrent creates and unexpected downstream response codes.
 - VIPS WS/ORDS 502/503/504 Problem Details, safe `Retry-After` handling, malformed

@@ -46,7 +46,7 @@ import ca.bc.gov.open.jag.ordsvipsclient.api.model.VipsDocumentOrdsResponse;
 @Service
 public class DocumentsApiDelegateImpl implements DocumentsApiDelegate{
 
-	private static final long MAX_DOCUMENT_BYTES = 10L * 1024 * 1024;
+	private static final long MAX_DOCUMENT_BYTES = 3L * 1024 * 1024;
 	// VIPS_DOCUMENTS.PAGE_COUNT_QTY is NUMBER(5).
 	private static final int MAX_DOCUMENT_PAGES = 99_999;
 

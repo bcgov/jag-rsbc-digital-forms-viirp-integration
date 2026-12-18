@@ -25,7 +25,7 @@ import ca.bc.gov.open.jag.ordsvipsclient.api.handler.ApiClient;
 
 class DocumentsHttpTests extends HttpApiTestSupport {
 
-    private static final int MAX_FILE_BYTES = 10 * 1024 * 1024;
+    private static final int MAX_FILE_BYTES = 3 * 1024 * 1024;
 
     @Autowired
     private ApiClient ordsClient;
@@ -176,7 +176,7 @@ class DocumentsHttpTests extends HttpApiTestSupport {
     }
 
     @Test
-    void acceptsExactlyTenMiBAndRejectsOneByteMore() throws Exception {
+    void acceptsExactlyThreeMiBAndRejectsOneByteMore() throws Exception {
         byte[] pdf = pdfOfSize(MAX_FILE_BYTES);
         queueNotice("prohibition", "IRP");
         vips.enqueue(201, "{\"status_code\":\"0\",\"document_id\":\"123\"}");

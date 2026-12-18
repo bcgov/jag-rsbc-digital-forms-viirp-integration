@@ -304,9 +304,9 @@ paths:
       operationId: uploadProhibitionDocument
       summary: Upload and associate one PDF with an existing prohibition
       description: >
-        Upload exactly one readable PDF with 1 to 99,999 pages in the file part (maximum 10 MiB,
-        10485760 bytes). Other parts are text metadata. The total multipart request
-        limit is 11 MiB. File contents are validated as PDF; the filename and supplied
+        Upload exactly one readable PDF with 1 to 99,999 pages in the file part (maximum 3 MiB,
+        3145728 bytes). Other parts are text metadata. The total multipart request
+        limit is 4 MiB. File contents are validated as PDF; the filename and supplied
         MIME type are not trusted. Password-protected files that cannot be opened
         without a password are rejected. The page count stored with the document is
         read from the PDF. Notice type and subject are determined by the API.
@@ -357,7 +357,7 @@ paths:
         '404':
           $ref: '#/components/responses/404NotFound'
         '413':
-          description: File exceeds 10 MiB or the multipart request exceeds 11 MiB.
+          description: File exceeds 3 MiB or the multipart request exceeds 4 MiB.
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
@@ -435,9 +435,9 @@ paths:
       operationId: uploadImpoundmentDocument
       summary: Upload and associate one PDF with an existing impoundment
       description: >
-        Upload exactly one readable PDF with 1 to 99,999 pages in the file part (maximum 10 MiB,
-        10485760 bytes). Other parts are text metadata. The total multipart request
-        limit is 11 MiB. File contents are validated as PDF; the filename and supplied
+        Upload exactly one readable PDF with 1 to 99,999 pages in the file part (maximum 3 MiB,
+        3145728 bytes). Other parts are text metadata. The total multipart request
+        limit is 4 MiB. File contents are validated as PDF; the filename and supplied
         MIME type are not trusted. Password-protected files that cannot be opened
         without a password are rejected. The page count stored with the document is
         read from the PDF. Notice type and subject are determined by the API.
@@ -488,7 +488,7 @@ paths:
         '404':
           $ref: '#/components/responses/404NotFound'
         '413':
-          description: File exceeds 10 MiB or the multipart request exceeds 11 MiB.
+          description: File exceeds 3 MiB or the multipart request exceeds 4 MiB.
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
@@ -1590,7 +1590,7 @@ components:
         file:
           type: string
           format: binary
-          description: Exactly one non-empty, readable PDF file with 1 to 99999 pages, at most 10485760 bytes (10 MiB).
+          description: Exactly one non-empty, readable PDF file with 1 to 99999 pages, at most 3145728 bytes (3 MiB).
     CodeTablesResponse:
         type: object
         required:
